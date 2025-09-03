@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="musicApp">
+<head>
+  <meta charset="UTF-8">
+  <title>MusicApp</title>
+  <link rel="stylesheet" href="playlist.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="playlist.js"></script>
+</head>
+<body ng-controller="MusicController">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>🎵 MusicApp</h2>
+    <ul class="menu">
+      <li onclick="document.getElementById('searchBar').focus()">🔍 Search</li>
+      <li>📚 Your Library</li>
+      <li><a href="recommended.html">✨ Recommended</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div>
+        <button class="category-btn" ng-click="filterBy('')">All</button>
+        <button class="category-btn" ng-click="filterBy('Study')">Study</button>
+        <button class="category-btn" ng-click="filterBy('Motivational Talk')">Motivational Talk</button>
+        <button class="category-btn" ng-click="filterBy('News')">News</button>
+        <button class="category-btn" ng-click="filterBy('Comedy')">Comedy</button>
+        <button class="category-btn" ng-click="filterBy('Biography')">Biography</button>
+      </div>
+      <div>
+        <input type="text" class="search-input" id="searchBar" placeholder="Search podcast..." ng-model="searchText">
+        <span class="profile">{{ username.charAt(0).toUpperCase() }}</span>
+        <button class="logout-btn" ng-click="logout()">🚪 Logout</button>
+      </div>
+    </div>
+
+    <!-- Podcast List -->
+    <div ng-repeat="category in categories">
+      <h2>{{ category.name }}</h2>
+      <div ng-repeat="podcast in category.podcasts | filter:customFilter">
+        <div class="podcast-card">
+          <img ng-src="{{podcast.image}}" class="podcast-img" alt="Podcast Image">
+          <div>
+            <h3>{{ podcast.title }}</h3>
+            <p><strong>Host:</strong> {{ podcast.host }}</p>
+            <p><strong>Genre:</strong> {{ podcast.genre }}</p>
+            <button class="btn play-btn" ng-click="play(podcast)">▶ Play</button>
+            <button class="btn ai-btn" ng-click="summarize(podcast)">🧠 AI Summarizer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Audio Player -->
+    <div style="margin-top:20px;">
+      <h3 ng-if="currentPodcast">🎧 Now Playing: {{ currentPodcast.title }}</h3>
+      <audio id="audioPlayer" controls style="width:100%;"></audio>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="uploadApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Podcast Upload Dashboard (AngularJS)</title>
+  <link rel="stylesheet" href="creater.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="UploadController">
+  <div class="container">
+
+    <!-- ✅ Home navigation -->
+    <button class="home-btn" onclick="window.location.href='playlist.html'">🏠 Home</button>
+  
+    <h2>Upload New Episodes</h2>
+
+    <!-- ✅ Show current creator -->
+    <p><strong>Logged in as:</strong> {{ currentCreator }}</p>
+
+    <!-- ✅ Title prefix -->
+    <label>Episode Title Prefix</label>
+    <input type="text" ng-model="titlePrefix" placeholder="e.g., Episode" />
+     
+    <!-- ✅ Genre selection -->
+    <label>Select Genre</label>
+    <div class="genre-container">
+      <button type="button" class="genre-btn" 
+              ng-repeat="g in genres"
+              ng-class="{'active': selectedGenre === g}"
+              ng-click="selectGenre(g)">
+        {{ g }}
+      </button>
+    </div>
+
+    <input type="text" ng-model="customGenre" placeholder="Or enter custom genre" />
+
+    <!-- ✅ Select Audio Files -->
+    <label>Select Audio Files</label>
+    <input type="file" id="fileInput" multiple accept="audio/*">
+
+    <!-- ✅ Select Thumbnail -->
+    <label>Upload Thumbnail (Image)</label>
+    <input type="file" id="thumbnailInput" accept="image/*">
+
+    <button class="upload-btn" ng-click="startUploadQueue()">Start Upload</button>
+
+    <!-- ✅ Upload progress -->
+    <div class="progress-container">
+      <div class="progress-row" ng-repeat="upload in uploadQueue">
+        <div>{{ upload.name }}</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" ng-style="{width: upload.progress + '%'}"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ Sorting -->
+    <div class="sort-buttons">
+      <button ng-click="sortEpisodes('createdAt')">Sort by Newest</button>
+    </div>
+
+    <!-- ✅ Episodes Table -->
+    <h2>Your Episodes</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Thumbnail</th>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Creator</th>
+          <th>Status</th>
+          <th>Audio</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="ep in episodes">
+          <td>
+            <img ng-if="ep.thumbnail" 
+                 ng-src="{{API_BASE + '/' + ep.thumbnail}}" 
+                 width="60" height="60" style="border-radius:8px;">
+          </td>
+          <td>{{ep.title}}</td>
+          <td>{{ep.genre}}</td>
+          <td>{{ep.creator}}</td>
+          <td>{{ep.uploaded ? 'Uploaded' : 'Pending'}}</td>
+          <td>
+            <audio ng-if="ep.audio" controls>
+              <source ng-src="{{API_BASE + '/' + ep.audio}}" type="audio/mpeg">
+            </audio>
+          </td>
+          <td>
+            <button class="btn btn-danger btn-sm" ng-click="removeEpisode(ep._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <script src="creater.js"></script>
+</body>
+</html>

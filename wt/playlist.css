@@ -1,0 +1,228 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f7fbff;
+  color: #222;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background: #f1f1f1;
+  height: 100vh;
+  float: left;
+  padding: 20px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+.sidebar h2 {
+  margin: 0;
+  color: #3685ff;
+}
+.sidebar ul.menu {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.sidebar ul.menu li {
+  padding: 10px 0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sidebar ul.menu li:hover {
+  background: #e0e7ff;
+  border-radius: 6px;
+  padding-left: 8px;
+}
+.sidebar ul.menu li a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Content */
+.content {
+  margin-left: 220px;
+  padding: 20px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.search-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 280px;
+}
+.profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #007bff;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+/* Category buttons */
+.category-btn {
+  background: #3685ff;
+  color: white;
+  padding: 8px 14px;
+  margin: 4px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.category-btn:hover {
+  background: #2a66cc;
+}
+.logout-btn {
+  margin-left: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d4d;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #e60000;
+}
+
+/* Podcast cards */
+.podcast-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.podcast-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.podcast-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  margin-right: 20px;
+  object-fit: cover;
+}
+
+/* Playlist Table */
+.playlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.playlist-table th,
+.playlist-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.playlist-table th {
+  background: #3685ff;
+  color: white;
+  font-weight: normal;
+}
+.playlist-table tr:hover {
+  background: #f1f5ff;
+}
+.playlist-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+.btn:hover {
+  opacity: 0.85;
+}
+.play-btn {
+  background: #3685ff;
+  color: white;
+}
+.ai-btn {
+  background: #10b981;
+  color: white;
+}
+
+/* Sticky Audio Player */
+#audioPlayer {
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #ccc;
+}
+.now-playing {
+  position: fixed;
+  bottom: 0;
+  left: 220px;
+  right: 0;
+  background: #f9fafb;
+  padding: 12px 20px;
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.now-playing img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.now-playing h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+  flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .content {
+    margin-left: 0;
+  }
+  .now-playing {
+    left: 0;
+  }
+}

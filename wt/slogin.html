@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="podApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | PodStream</title>
+  <link rel="stylesheet" href="app.css">
+
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  
+  <!-- Your AngularJS App -->
+  <script src="app.js"></script>
+</head>
+<body ng-controller="LoginController as login">
+
+  <div class="auth-box">
+    <h2>Login</h2>
+
+    <!-- Login form -->
+    <form ng-submit="login.authenticate()">
+      <!-- Username -->
+      <input type="text" placeholder="Username" 
+             ng-model="login.user.username" required />
+
+      <!-- Password -->
+      <input type="password" placeholder="Password" 
+             ng-model="login.user.password" required />
+
+      <!-- Submit -->
+      <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="ssignup.html">Sign Up</a></p>
+  </div>
+
+</body>
+</html>

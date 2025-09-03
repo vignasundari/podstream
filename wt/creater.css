@@ -1,0 +1,245 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.home-btn {
+  background: #007BFF;
+  color: white;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.home-btn:hover {
+  background: #0056b3;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.upload-btn {
+  padding: 12px 25px;
+  background: #6ec1e4;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.upload-btn:hover {
+  background: #5aa7cc;
+}
+
+/* ✅ Progress Bar */
+.progress-container {
+  margin-bottom: 25px;
+}
+
+.progress-row {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 16px;
+  background: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6ec1e4, #007BFF);
+  width: 0;
+  transition: width 0.3s ease;
+  border-radius: 6px;
+}
+
+/* ✅ Table */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+table th,
+table td {
+  padding: 14px 12px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+table th {
+  background: #f2f4f7;
+  font-weight: bold;
+  color: #333;
+}
+
+table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+table tr:hover {
+  background: #f5f9ff;
+}
+
+.status.uploaded {
+  color: green;
+  font-weight: bold;
+}
+
+.status.not-uploaded {
+  color: red;
+  font-weight: bold;
+}
+
+.sort-buttons {
+  margin-bottom: 15px;
+}
+
+.sort-buttons button {
+  margin-right: 10px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #f67599;
+  color: white;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.sort-buttons button:hover {
+  background: #d45375;
+}
+
+/* ✅ Thumbnail cell */
+table td.thumbnail-cell {
+  text-align: center;
+}
+
+table td.thumbnail-cell img {
+  width: 55px;
+  height: 55px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+
+/* ✅ Audio column */
+table td audio {
+  width: 180px;
+  height: 32px;
+}
+
+/* ✅ Action button */
+.remove-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #d32f2f;
+}
+
+/* ✅ Chart */
+.chart-box {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ✅ Genres */
+.genre-container {
+  margin: 10px 0 20px 0;
+}
+
+.genre-btn {
+  background: #007BFF;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin: 5px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.genre-btn:hover {
+  background: #0062cc;
+}
+
+.genre-btn.active {
+  background: #0056b3;
+}
+
+/* ✅ Thumbnail Upload & Preview */
+.thumbnail-label {
+  font-weight: bold;
+  margin-top: 15px;
+  display: block;
+}
+
+.thumbnail-preview {
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.thumbnail-preview img {
+  max-width: 150px;
+  max-height: 150px;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}

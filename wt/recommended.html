@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="podcastApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Recommended Podcasts</title>
+  <link rel="stylesheet" href="recommended.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="RecommendedController">
+  <header>
+    <h1>🎧 Recommended Podcasts</h1>
+  </header>
+
+  <div class="container">
+    <div class="section" ng-repeat="section in recommendations">
+      <h2>{{ section.name }}</h2>
+      <div class="podcast-list">
+        <div class="card animate" ng-repeat="podcast in section.podcasts">
+          <img ng-src="{{ 'http://localhost:5000' + podcast.thumbnail || 'https://via.placeholder.com/150' }}" 
+               alt="Podcast Image">
+          <h3>{{ podcast.title }}</h3>
+          <p><strong>Creator:</strong> {{ podcast.creator }}</p>
+          <p><strong>Genre:</strong> {{ podcast.genre }}</p>
+          <button ng-click="play(podcast)">▶ Play</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" controls style="width:100%;margin-top:20px;display:none;"></audio>
+
+  <script>
+    var app = angular.module('podcastApp', []);
+
+    // ✅ Service to fetch recommendations from backend
+    app.factory('PodcastService', function($http) {
+      return {
+        getAllRecommendations: function() {
+          return $http.get("http://localhost:5000/api/podcasts")
+                      .then(res => res.data);
+        }
+      };
+    });
+
+    app.controller('RecommendedController', function($scope, PodcastService, $http) {
+      $scope.recommendations = [];
+
+      // ✅ Fetch from backend
+      PodcastService.getAllRecommendations().then(function(data) {
+        $scope.recommendations = data;
+      });
+
+      // ✅ Play podcast + increment view
+      $scope.play = function(podcast) {
+        var audio = document.getElementById("audioPlayer");
+        audio.src = "http://localhost:5000" + podcast.audio;
+        audio.style.display = "block";
+        audio.play();
+
+        // increment views in backend
+        $http.post("http://localhost:5000/episodes/" + podcast._id + "/view")
+          .then(res => console.log("Views updated:", res.data));
+      };
+    });
+  </script>
+</body>
+</html>

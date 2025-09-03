@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Podcast Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+    .card {
+      background: white;
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .podcast-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 28px;
+      color: #333;
+    }
+    h3 {
+      color: #777;
+      margin: 10px 0;
+    }
+    p {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+    }
+    .loading {
+      color: #007BFF;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img id="podcastImage" class="podcast-img" />
+    <h1 id="podcastTitle">Podcast Title</h1>
+    <h3 id="podcastHost">Host: </h3>
+    <p id="summaryText" class="loading">Generating AI summary...</p>
+  </div>
+
+  <script>
+  const podcast = JSON.parse(localStorage.getItem("selectedPodcast"));
+  if (podcast) {
+    document.getElementById("podcastImage").src = podcast.image;
+    document.getElementById("podcastTitle").textContent = podcast.title;
+    document.getElementById("podcastHost").textContent = "Host: " + podcast.host;
+
+    // 🔹 Fetch summary from backend
+    fetch(`http://localhost:5000/api/summary/${podcast._id}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById("summaryText").textContent = data.summary;
+        } else {
+          document.getElementById("summaryText").textContent = "⚠️ Failed to load summary.";
+        }
+      })
+      .catch(() => {
+        document.getElementById("summaryText").textContent = "⚠️ Failed to load summary.";
+      });
+  } else {
+    document.querySelector('.card').innerHTML = "<h2>No Podcast Data Found</h2>";
+  }
+</script>
+
+</body>
+</html>

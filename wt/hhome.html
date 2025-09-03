@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="podApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PodStream</title>
+  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
+</head>
+<body ng-controller="MainController as main">
+
+  <header>
+    <div class="logo">🎧 <strong>PodStream</strong></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Explore</a>
+      <a href="#">Library</a>
+    </nav>
+    <div class="actions">
+      <button ng-click="main.goToSignup()">Sign Up</button>
+      <button ng-click="main.goToLogin()">Login</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://cdn.pixabay.com/video/2023/10/15/185092-874643408_large.mp4" type="video/mp4" />
+      <img src="https://cdn.pixabay.com/photo/2020/03/23/20/30/podcast-4968586_1280.jpg" alt="Hero Fallback" />
+    </video>
+    <div class="hero-text">
+      <h1>{{ main.header | uppercase }}</h1>
+      <p>{{ main.subtext | limitTo: 120 }}...</p>
+      <button class="get-started" ng-click="main.goToSignup()">Get Started</button>
+    </div>
+  </section>
+
+  <section class="featured">
+    <h2>🎙 Featured Podcasts</h2>
+    <div class="podcast-cards">
+      <pod-card ng-repeat="pod in main.podcasts | filter:main.searchText | orderBy:'title'" data="pod"></pod-card>
+    </div>
+  </section>
+
+  <script src="home.js"></script>
+</body>
+</html>
